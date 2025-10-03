@@ -1,0 +1,410 @@
+<robot name="robot_arm">
+
+    <material name="black">
+        <color rgba="0.8 0.4 0.1 1.0"/>
+    </material>
+
+    <material name="white">
+        <color rgba="0.2 0.2 0.2 1.0"/>
+    </material>
+
+    <material name="gray">
+        <color rgba="0.85 0.45 0.15 1.0"/>
+    </material>
+
+    <material name="red">
+        <color rgba="0.7 0 0 1.0"/>
+    </material>
+
+    <material name="green">
+        <color rgba="0 0.7 0 1.0"/>
+    </material>
+
+    <material name="blue">
+        <color rgba="0 0 0.7 1.0"/>
+    </material>
+
+    <link name="world_link">   
+    </link>
+
+    <joint name="base_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="world_link"/>
+        <child link="base_link"/>
+    </joint>
+
+    <link name="base_link">
+        <visual>
+            <origin xyz="0.0 0.0 0.5" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="1.875 1.816 1.0"/>
+            </geometry>
+            <material name = "white"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.5" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="1.875 1.816 1.0"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="theta1" type="revolute">
+        <origin xyz="0.0 0.0 1.0" rpy="0.0 0.0 0.0"/>
+        <parent link="base_link"/>
+        <child link="theta1_link"/>
+        <axis xyz="0.0 0.0 1"/>
+        <limit lower="-3.14" upper="3.14" effort="1.0" velocity="1.0"/>
+    </joint>
+
+    <link name="theta1_link">
+        <visual>
+            <origin xyz="0.0 0.0 0.3315" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="0.8 1.15 0.663"/>
+            </geometry>
+            <material name = "gray"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.3315" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="0.8 1.15 0.663"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="theta2" type="revolute">
+        <origin xyz="0.0 0.0 0.663" rpy="0.0 0.0 0.0"/>
+        <parent link="theta1_link"/>
+        <child link="theta2_link"/>
+        <axis xyz="0.0 1 0.0"/>
+        <limit lower="-3.14" upper="3.14" effort="1.0" velocity="1.0"/>
+    </joint>
+
+    <link name="theta2_link">
+        <visual>
+            <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.41" length="1.2"/>
+            </geometry>
+            <material name = "white"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.41" length="1.2"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="thigh_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="theta2_link"/>
+        <child link="thigh_link"/>
+    </joint>
+
+    <link name="thigh_link">
+        <visual>
+            <origin xyz="0.0 0.0 1.105" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.2" length="2.21"/>
+            </geometry>
+            <material name = "gray"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 1.105" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.2" length="2.21"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="1_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="theta2_link"/>
+        <child link="1_link"/>
+    </joint>
+
+    <link name="1_link">
+        <visual>
+            <origin xyz="0 0.0 0.35" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="0.7 0.6 0.7"/>
+            </geometry>
+            <material name = "black"/>
+        </visual>
+    </link>
+
+    <joint name="2_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="theta2_link"/>
+        <child link="2_link"/>
+    </joint>
+
+    <link name="2_link">
+        <visual>
+            <origin xyz="0 0.0 1.91" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="0.5 0.5 0.6"/>
+            </geometry>
+            <material name = "black"/>
+        </visual>
+    </link>
+
+    <joint name="theta3" type="revolute">
+        <origin xyz="0.0 0.0 2.21" rpy="0.0 0.0 0.0"/>
+        <parent link="thigh_link"/>
+        <child link="theta3_link"/>
+        <axis xyz="0.0 1 0.0"/>
+        <limit lower="-3.14" upper="3.14" effort="0.0" velocity="0.0"/>
+    </joint>
+
+    <link name="theta3_link">
+        <visual>
+            <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.31" length="0.6"/>
+            </geometry>
+            <material name = "white"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.41" length="0.8"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="3_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="theta3_link"/>
+        <child link="3_link"/>
+    </joint>
+
+    <link name="3_link">
+        <visual>
+            <origin xyz="-0.265 0.0 0.35" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="0.53 0.5 0.85"/>
+            </geometry>
+            <material name = "black"/>
+        </visual>
+    </link>
+
+    <joint name="chin_joint" type="fixed">
+        <origin xyz="-0.325 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="theta3_link"/>
+        <child link="chin_link"/>
+    </joint>
+
+    <link name="chin_link">
+        <visual>
+            <origin xyz="0.0 0.0 1.175" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.2" length="2.35"/>
+            </geometry>
+            <material name = "gray"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 1.175" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.2" length="2.35"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="theta4" type="revolute">
+        <origin xyz="0.0 0.0 2.35" rpy="0.0 0.0 0.0"/>
+        <parent link="chin_link"/>
+        <child link="theta4_link"/>
+        <axis xyz="0.0 0.0 1"/>
+        <limit lower="-3.14" upper="3.14" effort="0.0" velocity="0.0"/>
+    </joint>
+
+    <link name="theta4_link">
+        
+    </link>
+
+    <joint name="theta5" type="revolute">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="theta4_link"/>
+        <child link="theta5_link"/>
+        <axis xyz="0.0 1 0.0"/>
+        <limit lower="-3.14" upper="3.14" effort="0.0" velocity="0.0"/>
+    </joint>
+
+    <link name="theta5_link">
+        <visual>
+            <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.21" length="0.45"/>
+            </geometry>
+            <material name = "white"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.41" length="0.8"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="4_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="theta5_link"/>
+        <child link="4_link"/>
+    </joint>
+
+    <link name="4_link">
+        <visual>
+            <origin xyz="0.0 0.0 0.2" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="0.3 0.25 0.4"/>
+            </geometry>
+            <material name = "black"/>
+        </visual>
+    </link>
+
+    <joint name="neck1_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="theta5_link"/>
+        <child link="neck1_link"/>
+    </joint>
+
+    <link name="neck1_link">
+        <visual>
+            <origin xyz="0.0 0.0 0.54675" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.06775" length="1.0935"/>
+            </geometry>
+            <material name = "gray"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.54675" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.06775" length="1.0935"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="theta6" type="revolute">
+        <origin xyz="0.0 0.0 1.0935" rpy="0.0 0.0 0.0"/>
+        <parent link="neck1_link"/>
+        <child link="theta6_link"/>
+        <axis xyz="0.0 0.0 1"/>
+        <limit lower="-3.14" upper="3.14" effort="0.0" velocity="0.0"/>
+    </joint>
+
+    <link name="theta6_link">
+        <visual>
+            <origin xyz="0.0 0.0 0.1" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="0.2 0.2 0.2"/>
+            </geometry>
+            <material name = "black"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="0.05 0.2 0.05"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="z_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.1" rpy="0.0 0.0 0.0"/>
+        <parent link="theta6_link"/>
+        <child link="z_link"/>
+    </joint>
+
+    <link name="z_link">
+        <visual>
+            <origin xyz="0 0.0 0.35" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.02" length="0.7"/>
+            </geometry>
+            <material name = "green"/>
+        </visual>
+    </link>
+
+    <joint name="zcube_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.7" rpy="0.0 0.0 0.0"/>
+        <parent link="z_link"/>
+        <child link="zcube_link"/>
+    </joint>
+
+    <link name="zcube_link">
+        <visual>
+            <origin xyz="0.0 0.0 0.04" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="0.08 0.08 0.08"/>
+            </geometry>
+            <material name="green"/>
+        </visual>
+    </link>
+
+    <joint name="y_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.1" rpy="0.0 0.0 0.0"/>
+        <parent link="theta6_link"/>
+        <child link="y_link"/>
+    </joint>
+
+    <link name="y_link">
+        <visual>
+            <origin xyz="0 0.35 0" rpy="1.5708 0.0 0.0"/>
+            <geometry>
+                <cylinder radius="0.02" length="0.7"/>
+            </geometry>
+            <material name = "blue"/>
+        </visual>
+    </link>
+
+    <joint name="ycube_joint" type="fixed">
+        <origin xyz="0.0 0.7 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="y_link"/>
+        <child link="ycube_link"/>
+    </joint>
+
+    <link name="ycube_link">
+        <visual>
+            <origin xyz="0.0 0.04 0.0" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="0.08 0.08 0.08"/>
+            </geometry>
+            <material name="blue"/>
+        </visual>
+    </link>
+
+    <joint name="x_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.1" rpy="0.0 0.0 0.0"/>
+        <parent link="theta6_link"/>
+        <child link="x_link"/>
+    </joint>
+
+    <link name="x_link">
+        <visual>
+            <origin xyz="0.35 0.0 0" rpy="0.0 1.5708 0.0"/>
+            <geometry>
+                <cylinder radius="0.02" length="0.7"/>
+            </geometry>
+            <material name = "red"/>
+        </visual>
+    </link>
+
+    <joint name="xcube_joint" type="fixed">
+        <origin xyz="0.7 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <parent link="x_link"/>
+        <child link="xcube_link"/>
+    </joint>
+
+    <link name="xcube_link">
+        <visual>
+            <origin xyz="0.04 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <box size="0.08 0.08 0.08"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
+
+</robot>
